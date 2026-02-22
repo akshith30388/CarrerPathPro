@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Counselor Dashboard - CareerPath Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="card border-0 rounded-4 mb-4" style="background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);">
+        <div class="card-body p-4 text-white">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4 class="fw-bold mb-1">Welcome, {{ user.get_full_name|default:user.username }}
+                        <span class="badge bg-light text-success ms-2 fs-6">Counselor</span>
+                    </h4>
+                    <p class="mb-2" style="color:rgba(255,255,255,0.85);">{{ profile.specialization|default:"Career Counselor" }}</p>
+                    <div class="d-flex gap-3">
+                        <span><i class="bi bi-star-fill me-1" style="color:#ffd700;"></i>{{ avg_rating }}/5 Rating</span>
+                        <span><i class="bi bi-calendar-check me-1"></i>{{ total_appointments }} Total Sessions</span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end d-none d-md-block">
+                    <i class="bi bi-person-badge" style="font-size:4rem; color:rgba(255,255,255,0.3);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-hourglass-split text-warning" style="font-size:2rem;"></i>
+                <h4 class="fw-bold mt-1">{{ pending_appointments|length }}</h4>
+                <p class="text-muted small mb-0">Pending Requests</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-calendar-check text-success" style="font-size:2rem;"></i>
+                <h4 class="fw-bold mt-1">{{ confirmed_appointments }}</h4>
+                <p class="text-muted small mb-0">Confirmed</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-check-circle text-primary" style="font-size:2rem;"></i>
+                <h4 class="fw-bold mt-1">{{ completed_appointments }}</h4>
+                <p class="text-muted small mb-0">Completed</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-3">
+                <i class="bi bi-chat-dots text-danger" style="font-size:2rem;"></i>
+                <h4 class="fw-bold mt-1">{{ unread_messages }}</h4>
+                <p class="text-muted small mb-0">New Messages</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Pending Appointments -->
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-3 px-4 pb-0 d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold mb-0"><i class="bi bi-hourglass me-2 text-warning"></i>Pending Appointment Requests</h6>
+                    <a href="{% url 'appointments:manage' %}" class="btn btn-outline-primary btn-sm">Manage All</a>
+                </div>
+                <div class="card-body px-4">
+                    {% for apt in pending_appointments %}
+                    <div class="card border-0 bg-light rounded-3 mb-2 p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="mb-1 fw-semibold">{{ apt.student.get_full_name|default:apt.student.username }}</p>
+                                <p class="text-muted small mb-1"><i class="bi bi-calendar me-1"></i>{{ apt.date|date:"M d, Y" }} at {{ apt.get_time_slot_display }}</p>
+                                {% if apt.notes %}<p class="small text-muted mb-0"><i class="bi bi-chat-left-text me-1"></i>{{ apt.notes|truncatechars:60 }}</p>{% endif %}
+                            </div>
+                            <div class="d-flex gap-1">
+                                <form method="post" action="{% url 'appointments:update' apt.pk %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="status" value="confirmed">
+                                    <button class="btn btn-success btn-sm"><i class="bi bi-check-lg"></i></button>
+                                </form>
+                                <form method="post" action="{% url 'appointments:update' apt.pk %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="status" value="cancelled">
+                                    <button class="btn btn-danger btn-sm"><i class="bi bi-x-lg"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-3">
+                        <i class="bi bi-check-all text-success" style="font-size:2.5rem;"></i>
+                        <p class="text-muted small mt-2">No pending requests</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Feedback & Quick Actions -->
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-lightning-charge me-2 text-warning"></i>Quick Actions</h6>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'appointments:manage' %}" class="btn btn-primary">
+                            <i class="bi bi-calendar2-check me-2"></i>Manage Appointments
+                        </a>
+                        <a href="{% url 'chat:inbox' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-chat-dots me-2"></i>Messages
+                            {% if unread_messages > 0 %}<span class="badge bg-danger ms-1">{{ unread_messages }}</span>{% endif %}
+                        </a>
+                        <a href="{% url 'users:edit_profile' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-pencil-square me-2"></i>Update Availability
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-3 px-4 pb-0">
+                    <h6 class="fw-bold mb-0"><i class="bi bi-star me-2 text-warning"></i>Recent Feedback</h6>
+                </div>
+                <div class="card-body px-4">
+                    {% for fb in feedbacks %}
+                    <div class="mb-3 p-2 bg-light rounded-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold small">{{ fb.student.get_full_name|default:fb.student.username }}</span>
+                            <span>{% for i in "12345" %}{% if forloop.counter <= fb.rating %}⭐{% endif %}{% endfor %}</span>
+                        </div>
+                        <p class="text-muted small mb-0">{{ fb.comment|default:"No comment"|truncatechars:80 }}</p>
+                    </div>
+                    {% empty %}
+                    <p class="text-muted small text-center py-2">No feedback yet</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

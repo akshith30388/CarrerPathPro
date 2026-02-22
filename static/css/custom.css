@@ -1,0 +1,121 @@
+/* CareerPath Pro - Custom Styles */
+
+:root {
+    --primary: #1e3c72;
+    --primary-light: #2a5298;
+    --accent: #ffd700;
+    --font: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font);
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* Navbar link hover */
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #ffd700 !important;
+}
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #ffd700 !important;
+    font-weight: 600;
+}
+
+/* Cards */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(30, 60, 114, 0.12) !important;
+}
+
+/* Step circles (How It Works section) */
+.step-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffd700;
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(30,60,114,0.3);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    border: none;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #152d5a, #1e3c72);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(30,60,114,0.3);
+}
+
+/* Form controls */
+.form-control:focus, .form-select:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
+}
+
+/* Input group */
+.input-group .form-control {
+    border-left: none;
+}
+.input-group-text {
+    border-right: none;
+}
+
+/* Alerts */
+.alert-success { background-color: #d1fae5; border-color: #a7f3d0; color: #065f46; }
+.alert-error, .alert-danger { background-color: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+.alert-warning { background-color: #fef9c3; border-color: #fde68a; color: #92400e; }
+.alert-info { background-color: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+
+/* Progress bars */
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* Nav pills */
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+/* Badge outline */
+.badge.bg-light {
+    color: #555 !important;
+}
+
+/* Table */
+.table th {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hover shadow */
+.hover-shadow:hover {
+    box-shadow: 0 8px 25px rgba(30,60,114,0.12) !important;
+    transform: translateY(-2px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #1e3c72; }
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .display-4 { font-size: 2rem; }
+    .step-circle { width: 42px; height: 42px; font-size: 1rem; }
+}
+
